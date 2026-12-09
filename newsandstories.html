@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>News &amp; Stories | LONDON EARTH DAY</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Open Sans', sans-serif; color: #1a1a1a; background: #fff; line-height: 1.6; }
+    header { position: sticky; top: 0; width: 100%; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 18px 6%; background: #141b4d; box-shadow: 0 4px 16px rgba(0,0,0,0.25); }
+    .logo { display: flex; flex-direction: column; align-items: center; color: #fff; text-decoration: none; }
+    .logo-circle { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 2rem; line-height: 1; letter-spacing: 1px; display: inline-flex; align-items: center; }
+    .logo-e { height: 0.78em; width: auto; margin: 0 3px; border-radius: 3px; }
+    .logo-sub { font-size: 0.55rem; font-weight: 700; letter-spacing: 1px; margin-top: 4px; }
+    nav ul { list-style: none; display: flex; align-items: center; gap: 22px; }
+    nav ul li a { color: #fff; text-decoration: none; font-family: 'Montserrat', sans-serif; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; }
+    nav ul li a:hover, nav ul li a.active-link { color: #f47721; }
+    .btn-join { border: 2px solid #f47721; color: #fff !important; padding: 8px 18px; border-radius: 2px; }
+    .btn-give { background: #f47721; color: #fff !important; padding: 10px 20px; border-radius: 2px; }
+    .news-hero { height: 290px; background: linear-gradient(rgba(20,27,77,0.68), rgba(15,18,25,0.8)), url('Londonbridge.jpg') center/cover no-repeat; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 8%; color: #fff; }
+    .news-kicker { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase; color: #f47721; margin-bottom: 10px; }
+    .news-hero h1 { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: clamp(2.2rem, 5vw, 3.5rem); text-transform: uppercase; letter-spacing: 1.5px; }
+    .filter-bar { max-width: 1140px; margin: 40px auto 30px; padding: 0 6%; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    .tab-btn { padding: 11px 22px; border: 1.5px solid #141b4d; background: #fff; color: #141b4d; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 0.75rem; letter-spacing: 0.8px; text-transform: uppercase; cursor: pointer; }
+    .tab-btn.active, .tab-btn:hover { background: #141b4d; color: #fff; }
+    .featured-wrap { max-width: 1140px; margin: 0 auto 50px; padding: 0 6%; }
+    .featured-card { display: grid; grid-template-columns: 1.1fr 0.9fr; background: #f8f9fc; border-left: 6px solid #f47721; box-shadow: 0 10px 28px rgba(0,0,0,0.08); }
+    .featured-img { min-height: 300px; background: url('Londonbridge.jpg') center/cover no-repeat; }
+    .featured-body { padding: 36px; display: flex; flex-direction: column; justify-content: center; }
+    .story-tag { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 0.72rem; letter-spacing: 1.2px; text-transform: uppercase; color: #f47721; margin-bottom: 8px; display: block; }
+    .featured-body h2 { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 1.6rem; color: #141b4d; line-height: 1.25; margin-bottom: 12px; }
+    .story-meta { font-size: 0.8rem; color: #64748b; font-weight: 600; margin-bottom: 12px; }
+    .featured-body p { font-size: 0.95rem; color: #444; margin-bottom: 20px; }
+    .read-btn { align-self: flex-start; padding: 12px 24px; background: #f47721; color: #fff; border: none; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 0.78rem; letter-spacing: 0.8px; text-transform: uppercase; cursor: pointer; }
+    .stories-grid { max-width: 1140px; margin: 0 auto 80px; padding: 0 6%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+    .story-card { background: #fff; border: 1px solid #e2e8f0; border-top: 4px solid #141b4d; display: flex; flex-direction: column; box-shadow: 0 6px 18px rgba(0,0,0,0.05); }
+    .story-thumb { height: 185px; background: #141b4d url('Londonbridge.jpg') center/cover no-repeat; }
+    .story-content { padding: 24px; display: flex; flex-direction: column; flex: 1; }
+    .story-content h3 { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 1.08rem; color: #141b4d; line-height: 1.35; margin-bottom: 8px; }
+    .story-content p { font-size: 0.9rem; color: #475569; margin-bottom: 16px; flex: 1; }
+    .link-more { background: none; border: none; color: #f47721; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 0.78rem; letter-spacing: 0.8px; text-transform: uppercase; cursor: pointer; text-align: left; }
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 999; align-items: center; justify-content: center; padding: 20px; }
+    .modal-bg.open { display: flex; }
+    .modal-box { background: #fff; max-width: 600px; width: 100%; padding: 36px; border-top: 6px solid #f47721; position: relative; }
+    .modal-x { position: absolute; top: 14px; right: 18px; background: none; border: none; font-size: 1.9rem; color: #141b4d; cursor: pointer; }
+    .modal-box h3 { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 1.45rem; color: #141b4d; margin: 8px 0 12px; }
+    .modal-box p { font-size: 0.96rem; color: #334155; line-height: 1.75; margin-bottom: 18px; }
+    footer { background: #0e1338; color: #cbd5e1; padding: 45px 10%; font-size: 0.84rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+    @media (max-width: 900px) { nav ul { display: none; } .featured-card, .stories-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">
+      <span class="logo-circle">L<img src="logo.png" alt="e" class="logo-e" />D</span>
+      <span class="logo-sub">LONDON EARTH DAY</span>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="index.html">London 2027 ▾</a></li>
+        <li><a href="heritage-hub.html">Heritage Hub ▾</a></li>
+        <li><a href="index.html#programs">Historical Eras ▾</a></li>
+        <li><a href="newsandstories.html" class="active-link">News &amp; Stories ▾</a></li>
+        <li><a href="index.html">About Us ▾</a></li>
+        <li><a href="join-us.html" class="btn-join">Join Us</a></li>
+        <li><a href="donations.html" class="btn-give">Give</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="news-hero">
+    <span class="news-kicker">London Earth Day Dispatch</span>
+    <h1>NEWS &amp; STORIES</h1>
+  </section>
+
+  <div class="filter-bar">
+    <button type="button" class="tab-btn active" onclick="filterStories('all', this)">All Stories</button>
+    <button type="button" class="tab-btn" onclick="filterStories('press', this)">Press Releases</button>
+    <button type="button" class="tab-btn" onclick="filterStories('boroughs', this)">Borough Spotlights</button>
+    <button type="button" class="tab-btn" onclick="filterStories('explainers', this)">History Explainers</button>
+  </div>
+
+  <section class="featured-wrap">
+    <article class="featured-card">
+      <div class="featured-img"></div>
+      <div class="featured-body">
+        <span class="story-tag">Featured Announcement · London 2027</span>
+        <h2>Launching London Earth Day 2027: Celebrating Two Thousand Years of Our Capital</h2>
+        <div class="story-meta">By London Earth Day Editorial Team · London, UK</div>
+        <p>Created as the UK branch of EARTHDAY.ORG, London Earth Day 2027 unites historians, schools, and residents across all 32 boroughs to celebrate and protect the monuments, rivers, and stories that built London.</p>
+        <button type="button" class="read-btn" onclick="openArt('Featured Announcement', 'Launching London Earth Day 2027: Celebrating Two Thousand Years of Our Capital', 'Created in partnership with EARTHDAY.ORG for 2027, London Earth Day connects environmental stewardship with two millennia of urban heritage. From Roman Londinium to modern Westminster, our 2027 programme brings free classroom toolkits, Thames foreshore cleanups, and guided borough walks to Greater London.')">Read Full Story →</button>
+      </div>
+    </article>
+  </section>
+
+  <section class="stories-grid" id="storiesGrid">
+    <article class="story-card" data-cat="explainers">
+      <div class="story-thumb"></div>
+      <div class="story-content">
+        <span class="story-tag">History Explainer</span>
+        <h3>Hidden Roman Walls Beneath the Modern City of London</h3>
+        <div class="story-meta">City of London · 4 min read</div>
+        <p>Discover where surviving 2nd-century Roman stonework still stands beside glass skyscrapers from Tower Hill to the Barbican.</p>
+        <button type="button" class="link-more" onclick="openArt('History Explainer', 'Hidden Roman Walls Beneath the Modern City of London', 'Built around 200 AD to defend Londinium, the Roman London Wall stretched over two miles around the ancient city. Visitors can still inspect original Kentish ragstone sections outside Tower Hill Station, Cooper’s Row, and Noble Street.')">Read Story →</button>
+      </div>
+    </article>
+
+    <article class="story-card" data-cat="boroughs">
+      <div class="story-thumb"></div>
+      <div class="story-content">
+        <span class="story-tag">Borough Spotlight</span>
+        <h3>How Southwark &amp; Tower Hamlets Are Preparing for 2027</h3>
+        <div class="story-meta">Southwark &amp; Tower Hamlets · 3 min read</div>
+        <div class="story-meta">Southwark &amp; Tower Hamlets · 3 min read</div>
+        <p>Local schools and riverfront volunteers are mapping historic docks, bridges, and blue plaques ahead of London Earth Day 2027.</p>
+        <button type="button" class="link-more" onclick="openArt('Borough Spotlight', 'How Southwark & Tower Hamlets Are Preparing for 2027', 'Community groups along both banks of Tower Bridge are partnering with London Earth Day to host low-tide foreshore cleanups and youth oral-history workshops documenting centuries of maritime life on the Thames.')">Read Story →</button>
+      </div>
+    </article>
+
+    <article class="story-card" data-cat="explainers">
+      <div class="story-thumb"></div>
+      <div class="story-content">
+        <span class="story-tag">History Explainer</span>
+        <h3>Rebuilding After 1666: How the Great Fire Shaped Modern London</h3>
+        <div class="story-meta">Pudding Lane to St Paul’s · 5 min read</div>
+        <p>Starting in a bakery on Pudding Lane in September 1666, the four-day blaze destroyed medieval timber streets and inspired Sir Christopher Wren’s stone skyline.</p>
+        <button type="button" class="link-more" onclick="openArt('History Explainer', 'Rebuilding After 1666: How the Great Fire Shaped Modern London', 'Breaking out on Pudding Lane on 2 September 1666, the Great Fire of London consumed 13,200 houses and 87 parish churches. In its aftermath, Parliament passed the Rebuilding of London Act, banning timber overhangs in favour of brick and stone—giving rise to Sir Christopher Wren’s St Paul’s Cathedral and the Monument.')">Read Story →</button>
+      </div>
+    </article>
+
+    <article class="story-card" data-cat="press">
+      <div class="story-thumb"></div>
+      <div class="story-content">
+        <span class="story-tag">Press Release</span>
+        <h3>Free Key Stage 2 &amp; 3 Heritage Toolkits Released for London Schools</h3>
+        <div class="story-meta">Education Desk · 2 min read</div>
+        <p>Teachers across Greater London can now access free lesson plans linking London’s historical eras with urban conservation.</p>
+        <button type="button" class="link-more" onclick="openArt('Press Release', 'Free Key Stage 2 & 3 Heritage Toolkits Released for London Schools', 'London Earth Day has published downloadable classroom packs featuring archival Thames maps, Samuel Pepys diary activities, and guided local walking routes for primary and secondary schools.')">Read Story →</button>
+      </div>
+    </article>
+
+    <article class="story-card" data-cat="boroughs">
+      <div class="story-thumb"></div>
+      <div class="story-content">
+        <span class="story-tag">Borough Spotlight</span>
+        <h3>From Roman Roads to Georgian Squares: Exploring Islington &amp; North London</h3>
+        <div class="story-meta">Islington &amp; North London · 4 min read</div>
+        <p>Tracing ancient Great North Road coaching routes, historic canals, and Victorian landmarks across North London.</p>
+        <button type="button" class="link-more" onclick="openArt('Borough Spotlight', 'From Roman Roads to Georgian Squares: Exploring Islington & North London', 'Along the historic route linking the City of London to the north, Islington’s Regent’s Canal towpaths, Canonbury Tower, and Georgian terraces tell the story of London’s 18th- and 19th-century expansion.')">Read Story →</button>
+      </div>
+    </article>
+
+    <article class="story-card" data-cat="press">
+      <div class="story-thumb"></div>
+      <div class="story-content">
+        <span class="story-tag">Press Release</span>
+        <h3>22 Minutes With… London Archivists &amp; Thames Mudlarks</h3>
+        <div class="story-meta">Podcast &amp; Series · 3 min read</div>
+        <p>Hear from researchers uncovering centuries-old pottery, Roman coins, and stories along the tidal banks of the Thames.</p>
+        <button type="button" class="link-more" onclick="openArt('Press Release', '22 Minutes With… London Archivists & Thames Mudlarks', 'In our interview series inspired by EARTHDAY.ORG, London historians share how artifacts recovered from the Thames foreshore tell the everyday stories of Londoners across 2,000 years.')">Read Story →</button>
+      </div>
+    </article>
+  </section>
+
+  <footer>
+    <div><strong>LONDON EARTH DAY (LED)</strong> · A Branch of EARTHDAY.ORG · Greater London, UK</div>
+    <div>© 2027 London Earth Day · Privacy Policy · Terms of Use</div>
+  </footer>
+
+  <div class="modal-bg" id="artModal" onclick="if(event.target===this) closeArt()">
+    <div class="modal-box">
+      <button type="button" class="modal-x" onclick="closeArt()">&times;</button>
+      <span class="story-tag" id="aTag">STORY</span>
+      <h3 id="aTitle">Title</h3>
+      <p id="aBody">Body</p>
+      <button type="button" class="read-btn" onclick="closeArt()">Close Article</button>
+    </div>
+  </div>
+
+  <script>
+    function filterStories(cat, btn) {
+      var tabs = document.querySelectorAll('.tab-btn');
+      for (var i = 0; i < tabs.length; i++) { tabs.item(i).classList.remove('active'); }
+      btn.classList.add('active');
+      var cards = document.querySelectorAll('.story-card');
+      for (var j = 0; j < cards.length; j++) {
+        var c = cards.item(j).getAttribute('data-cat');
+        cards.item(j).style.display = (cat === 'all' || c === cat) ? 'flex' : 'none';
+      }
+    }
+    function openArt(tag, title, body) {
+      document.getElementById('aTag').textContent = tag;
+      document.getElementById('aTitle').textContent = title;
+      document.getElementById('aBody').textContent = body;
+      document.getElementById('artModal').classList.add('open');
+    }
+    function closeArt() { document.getElementById('artModal').classList.remove('open'); }
+  </script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Earth Day Clone</title>
+    <!-- Link to our stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Importing a clean sans-serif font -->
+    <link href="https://googleapis.com" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="logo">
+            <span class="logo-icon">e</span> EARTHDAY.ORG
+        </div>
+        <div class="nav-actions">
+            <a href="#" class="btn-give">GIVE</a>
+            <button class="menu-toggle" id="menuToggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Dropdown Menu -->
+    <nav class="mobile-menu" id="mobileMenu">
+        <a href="#">Our Mission</a>
+        <a href="#">Earth Hub</a>
+        <a href="#">Donate Now</a>
+        <a href="#">Contact Us</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>JOIN THE WORLD’S LARGEST ENVIRONMENTAL MOVEMENT</h1>
+            <p>
+                Since the first Earth Day in 1970, EARTHDAY.ORG has worked to protect the planet through 
+                environmental campaigns, climate education, and community action. Our work continues year-round, 
+                bringing people together to create a healthier future for people and the planet.
+            </p>
+            <a href="#" class="btn-explore">EXPLORE OUR PROGRAMS &rarr;</a>
+        </div>
+    </section>
+
+    <!-- JavaScript Link -->
+    <script src="script.js"></script>
+</body>
+</html>

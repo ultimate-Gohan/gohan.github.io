@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Store | LONDON EARTH DAY</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Open Sans', sans-serif; color: #1a1a1a; background: #fff; line-height: 1.6; }
+
+    /* Navbar */
+    header { position: sticky; top: 0; width: 100%; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 18px 6%; background: #141b4d; box-shadow: 0 4px 16px rgba(0,0,0,0.25); }
+    .logo { display: flex; flex-direction: column; align-items: center; color: #fff; text-decoration: none; }
+    .logo-circle { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 2rem; line-height: 1; letter-spacing: 1px; display: inline-flex; align-items: center; }
+    .logo-e { height: 0.78em; width: auto; margin: 0 3px; border-radius: 3px; }
+    .logo-sub { font-size: 0.55rem; font-weight: 700; letter-spacing: 1px; margin-top: 4px; }
+    nav ul { list-style: none; display: flex; align-items: center; gap: 20px; }
+    nav ul li a { color: #fff; text-decoration: none; font-family: 'Montserrat', sans-serif; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; }
+    nav ul li a:hover, nav ul li a.active-link { color: #f47721; }
+    .btn-join { border: 2px solid #f47721; color: #fff !important; padding: 8px 16px; border-radius: 2px; }
+    .btn-give { background: #f47721; color: #fff !important; padding: 10px 18px; border-radius: 2px; }
+    .bag-btn { background: #fff; color: #141b4d; border: none; padding: 9px 14px; border-radius: 2px; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 0.74rem; text-transform: uppercase; cursor: pointer; }
+
+    /* Hero */
+    .store-hero { height: 280px; background: linear-gradient(rgba(20,27,77,0.68), rgba(15,18,25,0.82)), url('Londonbridge.jpg') center/cover no-repeat; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 10%; color: #fff; }
+    .kicker { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase; color: #f47721; margin-bottom: 8px; }
+    .store-hero h1 { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: clamp(2.2rem, 5vw, 3.5rem); text-transform: uppercase; letter-spacing: 2px; }
+
+    /* Filter Bar */
+    .filter-bar { max-width: 1140px; margin: 40px auto 32px; padding: 0 6%; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    .tab-btn { padding: 10px 22px; border: 1.5px solid #141b4d; background: #fff; color: #141b4d; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 0.75rem; letter-spacing: 0.8px; text-transform: uppercase; cursor: pointer; }
+    .tab-btn.active, .tab-btn:hover { background: #141b4d; color: #fff; }
+
+    /* Product Grid */
+    .products-grid { max-width: 1140px; margin: 0 auto 80px; padding: 0 6%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .product-card { background: #fff; border: 1px solid #e2e8f0; border-top: 4px solid #141b4d; display: flex; flex-direction: column; box-shadow: 0 6px 18px rgba(0,0,0,0.05); transition: transform 0.2s; }
+    .product-card:hover { transform: translateY(-4px); border-top-color: #f47721; }
+    .prod-img { height: 210px; background: linear-gradient(rgba(20,27,77,0.28), rgba(20,27,77,0.45)), url('phonebox.jpg') center/cover no-repeat; display: flex; align-items: flex-end; padding: 16px; }
+    .prod-badge { background: #f47721; color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 0.68rem; letter-spacing: 1px; text-transform: uppercase; padding: 5px 10px; }
+    .prod-body { padding: 24px; display: flex; flex-direction: column; flex: 1; }
+    .prod-body h3 { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 1.08rem; color: #141b4d; margin-bottom: 6px; }
+    .prod-price { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 1.15rem; color: #f47721; margin-bottom: 10px; }
+    .prod-body p { font-size: 0.9rem; color: #475569; margin-bottom: 18px; flex: 1; }
+    .btn-add { width: 100%; padding: 12px; background: #141b4d; color: #fff; border: none; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 0.78rem; letter-spacing: 0.8px; text-transform: uppercase; cursor: pointer; }
+    .btn-add:hover { background: #f47721; }
+
+    /* Bag Modal */
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.72); z-index: 999; align-items: center; justify-content: center; padding: 20px; }
+    .modal-bg.open { display: flex; }
+    .modal-box { background: #fff; max-width: 480px; width: 100%; padding: 34px; border-top: 6px solid #f47721; position: relative; }
+    .modal-x { position: absolute; top: 14px; right: 18px; background: none; border: none; font-size: 1.8rem; color: #141b4d; cursor: pointer; }
+    .modal-box h3 { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 1.4rem; color: #141b4d; margin-bottom: 14px; }
+    .bag-list { list-style: none; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; padding: 12px 0; margin-bottom: 16px; max-height: 220px; overflow-y: auto; }
+    .bag-list li { display: flex; justify-content: space-between; padding: 6px 0; font-size: 0.92rem; font-weight: 600; color: #141b4d; }
+    .bag-total { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 1.1rem; color: #141b4d; margin-bottom: 18px; text-align: right; }
+    .btn-checkout { width: 100%; padding: 14px; background: #f47721; color: #fff; border: none; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 0.88rem; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; }
+
+    /* Footer */
+    footer { background: #0e1338; color: #cbd5e1; padding: 45px 10%; font-size: 0.84rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+
+    @media (max-width: 900px) {
+      nav ul { display: none; }
+      .products-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo">
+      <span class="logo-circle">L<img src="logo.png" alt="e" class="logo-e" />D</span>
+      <span class="logo-sub">LONDON EARTH DAY</span>
+    </a>
+ <nav>
+  <ul>
+    <li><a href="index.html">London 2027 ▾</a></li>
+    <li><a href="heritage-hub.html">Heritage Hub ▾</a></li>
+    <li><a href="historical-eras.html">Historical Eras ▾</a></li>
+    <li><a href="newsandstories.html">News &amp; Stories ▾</a></li>
+    <li><a href="about-us.html">About Us ▾</a></li>
+    <li><a href="store.html">Store</a></li>
+    <li><a href="support.html" class="btn-support">Support</a></li>
+    <li><a href="join-us.html" class="btn-join">Join Us</a></li>
+    <li><a href="donations.html" class="btn-give">Give</a></li>
+  </ul>
+</nav>
+
+    <button type="button" class="bag-btn" onclick="openBag()">Bag (<span id="bagCount">0</span>)</button>
+  </header>
+
+  <section class="store-hero">
+    <span class="kicker">100% Proceeds Fund London Heritage Projects</span>
+    <h1>LED OFFICIAL STORE</h1>
+  </section>
+
+  <div class="filter-bar">
+    <button type="button" class="tab-btn active" onclick="filterProd('all', this)">All Items</button>
+    <button type="button" class="tab-btn" onclick="filterProd('apparel', this)">Apparel</button>
+    <button type="button" class="tab-btn" onclick="filterProd('books', this)">Books &amp; Maps</button>
+    <button type="button" class="tab-btn" onclick="filterProd('accessories', this)">Totes &amp; Pins</button>
+  </div>
+
+  <section class="products-grid">
+    <article class="product-card" data-cat="apparel">
+      <div class="prod-img"><span class="prod-badge">Organic Cotton</span></div>
+      <div class="prod-body">
+        <h3>London Earth Day 2027 Organic T-Shirt</h3>
+        <div class="prod-price">£24.00</div>
+        <p>100% organic cotton navy tee featuring the official LED globe emblem and Tower Bridge 2,000-Year Heritage print.</p>
+        <button type="button" class="btn-add" onclick="addToBag('LED 2027 Organic T-Shirt', 24)">Add to Bag</button>
+      </div>
+    </article>
+
+    <article class="product-card" data-cat="books">
+      <div class="prod-img"><span class="prod-badge">Bestseller</span></div>
+      <div class="prod-body">
+        <h3>Londinium to 2027: Illustrated Heritage Guide</h3>
+        <div class="prod-price">£18.50</div>
+        <p>Hardcover pocket companion mapping 40 historic landmarks, Roman walls, and walking trails across Greater London.</p>
+        <button type="button" class="btn-add" onclick="addToBag('Londinium to 2027 Guidebook', 18.50)">Add to Bag</button>
+      </div>
+    </article>
+
+    <article class="product-card" data-cat="accessories">
+      <div class="prod-img"><span class="prod-badge">Eco Canvas</span></div>
+      <div class="prod-body">
+        <h3>River Thames Heavyweight Canvas Tote</h3>
+        <div class="prod-price">£14.00</div>
+        <p>Recycled cotton tote bag printed with an archival 17th-century map of the River Thames and London Bridge.</p>
+        <button type="button" class="btn-add" onclick="addToBag('River Thames Canvas Tote', 14)">Add to Bag</button>
+      </div>
+    </article>
+
+    <article class="product-card" data-cat="books">
+      <div class="prod-img"><span class="prod-badge">Archival Print</span></div>
+      <div class="prod-body">
+        <h3>Historic 32 Boroughs Wall Map (A2 Poster)</h3>
+        <div class="prod-price">£16.00</div>
+        <p>Museum-grade matte poster highlighting Roman roads, medieval guilds, and historic green squares across all 32 boroughs.</p>

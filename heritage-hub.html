@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heritage Hub | LONDON EARTH DAY</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Open Sans', sans-serif; color: #1a1a1a; background: #fff; line-height: 1.6; }
+
+    /* Navbar + Mobile Hamburger */
+    header { position: sticky; top: 0; width: 100%; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 18px 6%; background: #141b4d; box-shadow: 0 4px 16px rgba(0,0,0,0.25); }
+    .logo { display: flex; flex-direction: column; align-items: center; color: #fff; text-decoration: none; }
+    .logo-circle { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 2rem; line-height: 1; letter-spacing: 1px; display: inline-flex; align-items: center; }
+    .logo-e { height: 0.78em; width: auto; margin: 0 3px; border-radius: 3px; }
+    .logo-sub { font-size: 0.55rem; font-weight: 700; letter-spacing: 1px; margin-top: 4px; }
+    nav ul { list-style: none; display: flex; align-items: center; gap: 18px; }
+    nav ul li a { color: #fff; text-decoration: none; font-family: 'Montserrat', sans-serif; font-size: 0.73rem; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; }
+    nav ul li a:hover, nav ul li a.active-link { color: #f47721; }
+    .btn-support { border: 2px solid #fff; color: #fff !important; padding: 8px 14px; border-radius: 2px; }
+    .btn-join { border: 2px solid #f47721; color: #fff !important; padding: 8px 14px; border-radius: 2px; }
+    .btn-give { background: #f47721; color: #fff !important; padding: 10px 18px; border-radius: 2px; }
+    .menu-toggle { display: none; background: none; border: none; color: #f47721; font-size: 1.9rem; cursor: pointer; }
+    .mobile-drawer { display: none; flex-direction: column; background: #0e1338; padding: 16px 6%; gap: 12px; border-top: 1px solid rgba(255,255,255,0.15); }
+    .mobile-drawer.open { display: flex; }
+    .mobile-drawer a { color: #fff; text-decoration: none; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 0.85rem; text-transform: uppercase; padding: 6px 0; }
+
+    /* Hero & Intro */
+    .hub-hero { height: 320px; background: linear-gradient(rgba(20,27,77,0.62), rgba(15,18,25,0.75)), url('Londonbridge.jpg') center/cover no-repeat; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; }
+    .hub-hero h1 { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: clamp(2.4rem, 5vw, 3.8rem); text-transform: uppercase; letter-spacing: 2px; }
+    .hub-intro { max-width: 840px; margin: 0 auto; padding: 56px 24px 32px; text-align: center; font-size: 1.05rem; color: #333; line-height: 1.8; }
+    .hub-nav-pills { max-width: 1040px; margin: 0 auto 75px; padding: 0 24px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .btn-outline { display: inline-block; padding: 12px 24px; border: 1.5px solid #141b4d; background: #fff; color: #141b4d; text-decoration: none; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 0.76rem; letter-spacing: 0.8px; text-transform: uppercase; cursor: pointer; transition: 0.2s; }
+    .btn-outline:hover { background: #141b4d; color: #fff; }
+
+    /* Alternating Rows */
+    .hub-row { max-width: 1140px; margin: 0 auto 85px; padding: 0 6%; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center; }
+    .hub-row.reverse { grid-template-columns: 0.85fr 1.15fr; }
+    .hub-row.reverse .hub-cards { order: 2; }
+    .hub-row.reverse .hub-text { order: 1; }
+    .hub-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .hub-card { background: transparent; border: none; text-align: center; cursor: pointer; transition: transform 0.2s; }
+    .hub-card:hover { transform: translateY(-4px); }
+    .hub-thumb { width: 100%; height: 185px; background: linear-gradient(rgba(20,27,77,0.2), rgba(20,27,77,0.35)), url('Londonbridge.jpg') center/cover no-repeat; margin-bottom: 10px; box-shadow: 0 6px 16px rgba(0,0,0,0.12); }
+    .hub-caption { font-family: 'Montserrat', sans-serif; font-size: 0.8rem; font-weight: 800; line-height: 1.35; text-transform: uppercase; color: #141b4d; display: block; }
+    .hub-card:hover .hub-caption { color: #f47721; }
+    .hub-text h2 { font-family: 'Montserrat', sans-serif; font-size: 2rem; font-weight: 900; color: #141b4d; margin-bottom: 14px; }
+    .hub-text p { font-size: 0.96rem; color: #444; margin-bottom: 22px; line-height: 1.75; }
+
+    /* Newsletter & Footer */
+    .newsletter { background: #141b4d; color: #fff; padding: 60px 10%; }
+    .news-grid { max-width: 1140px; margin: 0 auto; display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; }
+    .news-grid h3 { font-family: 'Montserrat', sans-serif; font-size: 1.25rem; font-weight: 900; text-transform: uppercase; margin-bottom: 14px; }
+    .form-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+    .news-grid input[type="text"], .news-grid input[type="email"] { width: 100%; padding: 11px 14px; border: none; font-size: 0.9rem; }
+    .email-row { display: flex; gap: 10px; margin-bottom: 12px; }
+    .btn-orange { background: #f47721; color: #fff; border: none; padding: 12px 26px; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 0.8rem; text-transform: uppercase; cursor: pointer; text-decoration: none; display: inline-block; }
+    .support-col { border-left: 1px solid rgba(255,255,255,0.2); padding-left: 44px; }
+    footer { background: #0e1338; color: #cbd5e1; padding: 50px 10% 32px; font-size: 0.84rem; }
+    .footer-cols { max-width: 1140px; margin: 0 auto 36px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
+    .footer-cols h4 { font-family: 'Montserrat', sans-serif; font-size: 0.8rem; font-weight: 800; text-transform: uppercase; color: #fff; margin-bottom: 14px; }
+    .footer-cols ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .footer-cols a { color: #cbd5e1; text-decoration: none; }
+    .footer-cols a:hover { color: #f47721; }
+    .footer-bottom { max-width: 1140px; margin: 0 auto; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.15); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 0.78rem; }
+
+    /* Modal */
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.72); z-index: 999; align-items: center; justify-content: center; padding: 20px; }
+    .modal-bg.open { display: flex; }
+    .modal-box { background: #fff; max-width: 520px; width: 100%; padding: 34px; border-top: 5px solid #f47721; position: relative; }
+    .modal-x { position: absolute; top: 12px; right: 16px; background: none; border: none; font-size: 1.8rem; color: #141b4d; cursor: pointer; }
+    .modal-tag { color: #f47721; font-family: 'Montserrat', sans-serif; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; }
+    .modal-box h3 { font-family: 'Montserrat', sans-serif; font-weight: 900; color: #141b4d; font-size: 1.35rem; margin: 8px 0 12px; }
+    .modal-box p { color: #444; font-size: 0.94rem; margin-bottom: 18px; }
+    .quiz-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+    .quiz-btn { padding: 11px 14px; border: 2px solid #141b4d; background: #f8f9fc; color: #141b4d; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 0.85rem; text-align: left; cursor: pointer; }
+
+    @media (max-width: 960px) {
+      nav ul { display: none; }
+      .menu-toggle { display: block; }
+      .hub-row, .hub-row.reverse, .news-grid, .footer-cols { grid-template-columns: 1fr; }
+      .hub-row.reverse .hub-cards { order: 1; }
+      .hub-row.reverse .hub-text { order: 2; }
+      .support-col { border-left: none; border-top: 1px solid rgba(255,255,255,0.2); padding-left: 0; padding-top: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">
+      <span class="logo-circle">L<img src="logo.png" alt="e" class="logo-e" />D</span>
+      <span class="logo-sub">LONDON EARTH DAY</span>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="index.html">London 2027 ▾</a></li>
+        <li><a href="heritage-hub.html" class="active-link">Heritage Hub ▾</a></li>
+        <li><a href="historical-eras.html">Historical Eras ▾</a></li>
+        <li><a href="newsandstories.html">News &amp; Stories ▾</a></li>
+        <li><a href="about-us.html">About Us ▾</a></li>
+        <li><a href="store.html">Store</a></li>
+        <li><a href="support.html" class="btn-support">Support</a></li>
+        <li><a href="join-us.html" class="btn-join">Join Us</a></li>
+        <li><a href="donations.html" class="btn-give">Give</a></li>
+      </ul>
+    </nav>
+    <button type="button" class="menu-toggle" onclick="document.getElementById('mobNav').classList.toggle('open')" aria-label="Menu">☰</button>
+  </header>
+  <div class="mobile-drawer" id="mobNav">
+    <a href="index.html">London 2027</a>
+    <a href="heritage-hub.html">Heritage Hub</a>
+    <a href="historical-eras.html">Historical Eras</a>
+    <a href="newsandstories.html">News &amp; Stories</a>
+    <a href="about-us.html">About Us</a>
+    <a href="store.html">Store</a>
+    <a href="support.html">Support</a>
+    <a href="join-us.html">Join Us</a>
+    <a href="donations.html">Give</a>
+  </div>
+
+  <section class="hub-hero"><h1>HERITAGE HUB</h1></section>
+
+  <section class="hub-intro">
+  <!-- 2. TAKE ACTION -->
+  <section class="hub-row reverse" id="take-action">
+    <div class="hub-cards">
+      <button type="button" class="hub-card" onclick="openBox('Take Action','Sign the London Landmarks Pledge','Add your name to support local conservation funding for historic Blue Plaques, parish churches, and Roman wall ruins across all 32 London boroughs.')">
+        <div class="hub-thumb"></div><span class="hub-caption">Sign a Heritage Petition</span>
+      </button>
+      <button type="button" class="hub-card" onclick="openBox('Volunteer','Restore a Historic London Square','Help protect London’s historic garden squares and riverfront by joining a weekend conservation and Thames foreshore cleanup event.')">
+        <div class="hub-thumb"></div><span class="hub-caption">Restore a Historic Square</span>
+      </button>
+      <button type="button" class="hub-card" onclick="openBox('Borough Event','Lead a Local School Heritage Day','Partner with primary and secondary schools in your borough to run interactive walking tours and archive workshops for London Earth Day 2027.')">
+        <div class="hub-thumb"></div><span class="hub-caption">Host a School Heritage Day</span>
+      </button>
+      <button type="button" class="hub-card" onclick="openBox('Archive Project','Submit Local Borough Photos','Contribute historic family photographs and oral histories from your neighbourhood to our 2027 Greater London Digital Archive.')">
+        <div class="hub-thumb"></div><span class="hub-caption">Contribute to the 2027 Archive</span>
+      </button>
+    </div>
+    <div class="hub-text">
+      <h2>Take Action</h2>
+      <p>Make a difference today. Explore hands-on actions you can take to protect London's historic monuments, green squares, and riverside heritage as part of the EARTHDAY.ORG global network.</p>
+      <a href="join-us.html" class="btn-outline">ALL ACTIONS</a>
+    </div>
+  </section>
+
+  <!-- 3. QUIZZES -->
+  <section class="hub-row" id="quizzes">
+    <div class="hub-cards">
+      <button type="button" class="hub-card" onclick="openQuiz('Roman Londinium Quiz','Around what year did the Romans establish Londinium on the banks of the Thames?','43 AD','1066 AD','1666 AD','43 AD')">
+        <div class="hub-thumb"></div><span class="hub-caption">Roman Londinium Quiz</span>
+      </button>
+      <button type="button" class="hub-card" onclick="openQuiz('Tower Bridge & Thames Quiz','In which year did London’s iconic Tower Bridge officially open?','1851','1894','1912','1894')">
+        <div class="hub-thumb"></div><span class="hub-caption">Tower Bridge &amp; Thames Quiz</span>
+      </button>
+      <button type="button" class="hub-card" onclick="openQuiz('The Great Fire of 1666 Quiz','On which London street did the Great Fire of 1666 begin?','Pudding Lane','Fleet Street','Baker Street','Pudding Lane')">
+        <div class="hub-thumb"></div><span class="hub-caption">The Great Fire of 1666 Quiz</span>
+      </button>
+      <button type="button" class="hub-card" onclick="openQuiz('London Underground Quiz','In what year did the world’s first underground railway open in London?','1863','1901','1924','1863')">
+        <div class="hub-thumb"></div><span class="hub-caption">Victorian Underground Quiz</span>
+      </button>
+    </div>
+    <div class="hub-text">
+      <h2>Quizzes</h2>
+      <p>Test your knowledge and learn more about London's two-thousand-year history. Challenge yourself and discover surprising stories from Roman Londinium to modern-day Westminster.</p>
+      <button type="button" class="btn-outline" onclick="openQuiz('London Architecture Quiz','Who designed St Paul’s Cathedral after the Great Fire of 1666?','Sir Christopher Wren','Inigo Jones','Sir John Soane','Sir Christopher Wren')">BONUS CHALLENGE</button>
+    </div>
+  </section>
+
+  <!-- 4. NEWS AND STORIES -->
+  <section class="hub-row reverse" id="news-stories">
+    <div class="hub-cards">
+      <button type="button" class="hub-card" onclick="openBox('Feature Story','Decoding London Earth Day 2027: Two Thousand Years of Heritage','Created as the London branch of EARTHDAY.ORG in 2027, London Earth Day connects local history with community stewardship across all 32 boroughs.')">
+        <div class="hub-thumb"></div><span class="hub-caption">Decoding London Earth Day 2027</span>
+      </button>
+      <button type="button" class="hub-card" onclick="openBox('Archive Spotlight','Surviving Roman Walls Beneath London','Explore where you can still stand beside 2nd-century Roman stonework from Tower Hill to the Barbican.')">
+        <div class="hub-thumb"></div><span class="hub-caption">Surviving Roman Walls Beneath London</span>
+      </button>
+    </div>
+    <div class="hub-text">
+      <h2>News and Stories</h2>
+      <p>Stay informed with the latest London Earth Day news and inspiring stories from historians, schools, and local communities across Greater London making a difference.</p>
+      <a href="newsandstories.html" class="btn-outline">READ MORE</a>
+    </div>
+  </section>
+
+  <!-- 5. FACT SHEETS -->
+  <section class="hub-row" id="fact-sheets">
+    <div class="hub-cards">
+      <button type="button" class="hub-card" onclick="openBox('Fact Sheet','The Great Fire of 1666 & Wren’s Skyline','Starting on Pudding Lane on 2 September 1666, the fire destroyed 13,200 houses and 87 parish churches, reshaping London’s street plan and skyline.')">
+        <div class="hub-thumb"></div><span class="hub-caption">The Great Fire of 1666 &amp; Wren's Skyline</span>
+      </button>
+      <button type="button" class="hub-card" onclick="openBox('Fact Sheet','Two Millennia of the River Thames','From Roman timber crossings to Victorian embankments and Tower Bridge, discover how the River Thames built London.')">
+        <div class="hub-thumb"></div><span class="hub-caption">Two Millennia of the River Thames</span>
+      </button>
+      <button type="button" class="hub-card" onclick="openBox('Fact Sheet','London’s 32 Boroughs & Historic Guilds','How ancient parishes, livery companies, and medieval markets evolved into modern Greater London.')">
+        <div class="hub-thumb"></div><span class="hub-caption">London's 32 Boroughs &amp; Guilds</span>
+      </button>
+      <button type="button" class="hub-card" onclick="openBox('Fact Sheet','Victorian Engineering & The Underground','How 19th-century engineers built the Metropolitan Railway (1863), Bazalgette’s embankments, and Tower Bridge (1894).')">
+        <div class="hub-thumb"></div><span class="hub-caption">Victorian Engineering Fact Sheet</span>
+      </button>
+    </div>
+    <div class="hub-text">
+      <h2>Fact Sheets</h2>
+      <p>Access comprehensive fact sheets on defining eras of London history. Educate yourself and others with reliable, historian-reviewed information created in partnership with EARTHDAY.ORG.</p>
+      <a href="historical-eras.html" class="btn-outline">ALL FACT SHEETS</a>
+    </div>
+  </section>
+
+  <!-- STAY IN THE LOOP & SUPPORT -->
+  <section class="newsletter">
+    <div class="news-grid">
+      <div>
+        <h3>STAY IN THE LOOP</h3>
+        <form onsubmit="event.preventDefault(); openBox('Subscribed','Welcome to London Earth Day!','Thank you for signing up for email updates from London Earth Day.'); this.reset();">
+          <div class="form-pair">
+            <input type="text" placeholder="First name *" required />
+            <input type="text" placeholder="Last name *" required />
+          </div>
+          <div class="email-row">
+            <input type="email" placeholder="Email address: you@example.com *" required />
+            <button type="submit" class="btn-orange">SIGN UP</button>
+          </div>
+          <label style="font-size:0.82rem; color:#cbd5e1; display:flex; align-items:center; gap:8px;">
+            <input type="checkbox" checked /> I want to receive email updates from London Earth Day &amp; EARTHDAY.ORG.
+          </label>
+        </form>
+      </div>
+      <div class="support-col">
+        <h3>SUPPORT LONDON EARTH DAY</h3>
+        <p style="font-size:0.92rem; color:#d9def0; margin-bottom:18px;">Fund the movement or give your time to preserve two thousand years of London's historic landmarks.</p>
+        <a href="donations.html" class="btn-orange">GIVE</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-cols">
+      <div>
+        <h4>London Earth Day Network</h4>
+        <ul>
+          <li><a href="index.html">London Day 2027</a></li>
+          <li><a href="heritage-hub.html">Heritage Hub</a></li>
+          <li><a href="historical-eras.html">Historical Eras</a></li>
+          <li><a href="newsandstories.html">News &amp; Stories</a></li>
+          <li><a href="store.html">Official Store</a></li>
+          <li><a href="support.html">Support &amp; Help</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Historical Eras</h4>
+        <ul>
+          <li><a href="historical-eras.html#roman">Roman Londinium (43 AD)</a></li>
+          <li><a href="historical-eras.html#medieval">Medieval London (1066)</a></li>
+          <li><a href="historical-eras.html#tudor">Tudor &amp; Stuart London</a></li>
+          <li><a href="historical-eras.html#great-fire">The Great Fire of 1666</a></li>
+          <li><a href="historical-eras.html#victorian">Victorian Engineering</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>About Our Branch</h4>
+        <p style="margin-bottom:10px;">London Earth Day (LED) is a branch of <strong>EARTHDAY.ORG</strong> newly released in 2027 to celebrate two thousand years of London history.</p>
+        <p>Greater London, United Kingdom · info@londonearthday.org.uk</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2027 London Earth Day (LED) · A Branch of EARTHDAY.ORG</span>
+      <span>TERMS OF USE • PRIVACY POLICY</span>
+    </div>
+  </footer>
+
+  <!-- INTERACTIVE POPUP MODAL -->

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Join Us | LONDON EARTH DAY</title>
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Open Sans', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(rgba(15, 18, 25, 0.78), rgba(15, 18, 25, 0.85)),
+        url('Londonbridge.jpg') center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 120px 20px 40px;
+    }
+
+    /* Top Navigation Bar */
+    .navbar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 6%;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.75), transparent);
+    }
+    .logo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: #ffffff;
+      text-decoration: none;
+    }
+    .logo-circle {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 2rem;
+      line-height: 1;
+      letter-spacing: 1px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .logo-e {
+      height: 0.78em;
+      width: auto;
+      margin: 0 3px;
+      border-radius: 3px;
+    }
+    .logo-sub {
+      font-size: 0.55rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-top: 4px;
+    }
+    .nav-links {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .nav-links li a {
+      color: #ffffff;
+      text-decoration: none;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      transition: color 0.2s, background-color 0.2s;
+    }
+    .nav-links li a:hover {
+      color: #f47721;
+    }
+    .btn-join {
+      border: 2px solid #f47721;
+      background-color: #f47721;
+      color: #ffffff !important;
+      padding: 8px 18px;
+      border-radius: 2px;
+    }
+    .btn-give {
+      background-color: #f47721;
+      color: #ffffff !important;
+      padding: 10px 20px;
+      border-radius: 2px;
+    }
+    .btn-give:hover {
+      background-color: #d96212;
+    }
+
+    /* White Pop-Up Modal Box */
+    .modal-box {
+      background-color: #ffffff;
+      width: 100%;
+      max-width: 720px;
+      padding: 50px 55px 55px;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      animation: popIn 0.25s ease-out;
+    }
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+    /* Close Button (X) in Top Right */
+    .close-btn {
+      position: absolute;
+      top: 28px;
+      right: 32px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2rem;
+      font-weight: 900;
+      color: #f4b084;
+      text-decoration: none;
+      line-height: 1;
+      transition: color 0.2s;
+    }
+    .close-btn:hover {
+      color: #f47721;
+    }
+    /* Title */
+    .modal-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #f47721;
+      text-align: center;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 42px;
+    }
+    /* Form Layout */
+    .form-row {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 26px;
+    }
+    .form-group {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .form-group.full-width {
+      margin-bottom: 18px;
+    }
+    label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #141b4d;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    label span {
+      color: #f47721;
+    }
+    input[type="text"],
+    input[type="email"] {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1.5px solid #8c969e;
+      font-family: 'Open Sans', sans-serif;
+      font-size: 0.95rem;
+      color: #1a1a1a;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input[type="text"]::placeholder,
+    input[type="email"]::placeholder {
+      color: #7c858e;
+    }
+    input[type="text"]:focus,
+    input[type="email"]:focus {
+      border-color: #f47721;
+    }
+    /* Light Grey Checkbox Bar */
+    .checkbox-bar {
+      background-color: #f1f1f1;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .checkbox-bar input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #141b4d;
+      cursor: pointer;
+    }
+    .checkbox-bar label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #141b4d;
+      text-transform: none;
+      letter-spacing: 0.3px;
+      margin-bottom: 0;
+      cursor: pointer;
+    }
+    /* Full-Width Orange Submit Button */
+    .submit-btn {
+      width: 100%;
+      background-color: #f47721;
+      color: #ffffff;
+      border: none;
+      padding: 18px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(244, 119, 33, 0.35);
+      transition: background-color 0.2s;
+    }
+    .submit-btn:hover {
+      background-color: #d96212;
+    }
+    /* Confirmation Message After Clicking Submit */
+    .thank-you-msg {
+      display: none;
+      text-align: center;
+      padding: 20px 0;
+    }
+    .thank-you-msg h3 {
+      font-family: 'Montserrat', sans-serif;
+      color: #141b4d;
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+    }
+    .thank-you-msg p {
+      color: #555;
+      margin-bottom: 24px;
+    }
+    .back-home-btn {
+      display: inline-block;
+      background-color: #f47721;
+      color: #fff;
+      text-decoration: none;
+      padding: 12px 26px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    @media (max-width: 900px) {
+      .nav-links {
+        display: none;
+      }
+    }
+    @media (max-width: 600px) {
+      .modal-box {
+        padding: 40px 25px;
+      }
+      .form-row {
+        flex-direction: column;
+        gap: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <a href="index.html" class="logo">
+      <span class="logo-circle">
+        L<img src="logo.png" alt="e" class="logo-e" />D
+      </span>
+      <span class="logo-sub">LONDON EARTH DAY</span>
+    </a>
+  
+  </header>
+
+  <!-- White Pop-Up Box -->
+  <div class="modal-box">
+    <!-- Clicking X returns to your homepage -->
+    <a href="index.html" class="close-btn" title="Close">&times;</a>
+
+    <div id="form-container">
+      <h1 class="modal-title">JOIN US</h1>
+
+      <form id="joinForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="firstName">FIRST NAME<span>*</span></label>
+            <input type="text" id="firstName" placeholder="First Name" required />
+          </div>
+          <div class="form-group">
+            <label for="lastName">LAST NAME<span>*</span></label>
+            <input type="text" id="lastName" placeholder="Last Name" required />
+          </div>
+        </div>
+
+        <div class="form-group full-width">
+          <label for="email">EMAIL ADDRESS<span>*</span></label>
+          <input type="email" id="email" placeholder="name@website.com" required />
+        </div>
+
+        <div class="checkbox-bar">
+          <input type="checkbox" id="updates" checked />
+          <label for="updates">I want to receive email updates from LONDON EARTH DAY.</label>
+        </div>
+
+        <button type="submit" class="submit-btn">JOIN THE MOVEMENT</button>
+      </form>
+    </div>
+
+    <!-- Confirmation screen shown after submitting -->
+    <div id="thankYou" class="thank-you-msg">
+      <h3>Welcome to London Earth Day!</h3>
+      <p>Thank you for joining the movement to celebrate and protect London's heritage.</p>
+      <a href="index.html" class="back-home-btn">Return to Home</a>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('joinForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      document.getElementById('form-container').style.display = 'none';
+      document.getElementById('thankYou').style.display = 'block';
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Historical Eras | LONDON EARTH DAY</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Open Sans', sans-serif; color: #1a1a1a; background: #fff; line-height: 1.65; }
+
+    /* Navbar */
+    header { position: sticky; top: 0; width: 100%; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 18px 6%; background: #141b4d; box-shadow: 0 4px 16px rgba(0,0,0,0.25); }
+    .logo { display: flex; flex-direction: column; align-items: center; color: #fff; text-decoration: none; }
+    .logo-circle { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 2rem; line-height: 1; letter-spacing: 1px; display: inline-flex; align-items: center; }
+    .logo-e { height: 0.78em; width: auto; margin: 0 3px; border-radius: 3px; }
+    .logo-sub { font-size: 0.55rem; font-weight: 700; letter-spacing: 1px; margin-top: 4px; }
+    nav ul { list-style: none; display: flex; align-items: center; gap: 20px; }
+    nav ul li a { color: #fff; text-decoration: none; font-family: 'Montserrat', sans-serif; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; }
+    nav ul li a:hover, nav ul li a.active-link { color: #f47721; }
+    .btn-support { border: 2px solid #fff; color: #fff !important; padding: 8px 16px; border-radius: 2px; }
+    .btn-join { border: 2px solid #f47721; color: #fff !important; padding: 8px 16px; border-radius: 2px; }
+    .btn-give { background: #f47721; color: #fff !important; padding: 10px 18px; border-radius: 2px; }
+
+    /* Hero */
+    .eras-hero { height: 310px; background: linear-gradient(rgba(20,27,77,0.68), rgba(15,18,25,0.82)), url('Londonbridge.jpg') center/cover no-repeat; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 10%; color: #fff; }
+    .kicker { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase; color: #f47721; margin-bottom: 8px; display: block; }
+    .eras-hero h1 { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: clamp(2.2rem, 5vw, 3.6rem); text-transform: uppercase; letter-spacing: 2px; }
+
+    /* Jump Pills */
+    .era-pills { max-width: 1100px; margin: 44px auto 64px; padding: 0 24px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .pill-link { padding: 11px 20px; border: 1.5px solid #141b4d; background: #fff; color: #141b4d; text-decoration: none; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 0.74rem; letter-spacing: 0.8px; text-transform: uppercase; transition: 0.2s; }
+    .pill-link:hover { background: #141b4d; color: #fff; }
+
+    /* Timeline Blocks */
+    .timeline-wrap { max-width: 1100px; margin: 0 auto 80px; padding: 0 6%; display: flex; flex-direction: column; gap: 64px; }
+    .era-card { display: grid; grid-template-columns: 0.95fr 1.05fr; background: #f8f9fc; border-left: 6px solid #f47721; box-shadow: 0 10px 26px rgba(0,0,0,0.06); overflow: hidden; }
+    .era-card.flip { grid-template-columns: 1.05fr 0.95fr; border-left: none; border-right: 6px solid #f47721; }
+    .era-card.flip .era-img { order: 2; }
+    .era-card.flip .era-body { order: 1; }
+    .era-img { min-height: 290px; background: linear-gradient(rgba(20,27,77,0.3), rgba(20,27,77,0.5)), url('Londonbridge.jpg') center/cover no-repeat; display: flex; align-items: flex-end; padding: 20px; }
+    .era-badge { background: #141b4d; color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 0.8rem; letter-spacing: 1px; padding: 7px 14px; }
+    .era-body { padding: 36px; display: flex; flex-direction: column; justify-content: center; }
+    .era-body h2 { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 1.65rem; color: #141b4d; margin-bottom: 12px; }
+    .era-body p { font-size: 0.95rem; color: #334155; margin-bottom: 16px; }
+    .era-sites { font-size: 0.84rem; color: #141b4d; font-weight: 700; margin-bottom: 20px; }
+    .btn-era { align-self: flex-start; padding: 11px 22px; background: #141b4d; color: #fff; border: none; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 0.76rem; letter-spacing: 0.8px; text-transform: uppercase; cursor: pointer; }
+    .btn-era:hover { background: #f47721; }
+
+    /* Modal */
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 999; align-items: center; justify-content: center; padding: 20px; }
+    .modal-bg.open { display: flex; }
+    .modal-box { background: #fff; max-width: 560px; width: 100%; padding: 36px; border-top: 6px solid #f47721; position: relative; }
+    .modal-x { position: absolute; top: 14px; right: 18px; background: none; border: none; font-size: 1.9rem; color: #141b4d; cursor: pointer; }
+    .modal-box h3 { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 1.45rem; color: #141b4d; margin: 8px 0 12px; }
+    .modal-box p { font-size: 0.95rem; color: #334155; line-height: 1.75; margin-bottom: 18px; }
+
+    /* Footer */
+    footer { background: #0e1338; color: #cbd5e1; padding: 45px 10%; font-size: 0.84rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+
+    @media (max-width: 900px) {
+      nav ul { display: none; }
+      .era-card, .era-card.flip { grid-template-columns: 1fr; }
+      .era-card.flip .era-img { order: 1; }
+      .era-card.flip .era-body { order: 2; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo">
+      <span class="logo-circle">L<img src="logo.png" alt="e" class="logo-e" />D</span>
+      <span class="logo-sub">LONDON EARTH DAY</span>
+    </a>
+<nav>
+  <ul>
+    <li><a href="index.html">London 2027 ▾</a></li>
+    <li><a href="heritage-hub.html">Heritage Hub ▾</a></li>
+    <li><a href="historical-eras.html">Historical Eras ▾</a></li>
+    <li><a href="newsandstories.html">News &amp; Stories ▾</a></li>
+    <li><a href="about-us.html">About Us ▾</a></li>
+    <li><a href="store.html">Store</a></li>
+    <li><a href="support.html" class="btn-support">Support</a></li>
+    <li><a href="join-us.html" class="btn-join">Join Us</a></li>
+    <li><a href="donations.html" class="btn-give">Give</a></li>
+  </ul>
+</nav>
+
+  </header>
+
+  <section class="eras-hero">
+    <span class="kicker">2,000 Years Along the River Thames</span>
+    <h1>HISTORICAL ERAS</h1>
+  </section>
+
+  <div class="era-pills">
+    <a href="#roman" class="pill-link">43 AD · Roman Londinium</a>
+    <a href="#medieval" class="pill-link">1066 · Medieval London</a>
+    <a href="#tudor" class="pill-link">1485 · Tudor &amp; Stuart</a>
+    <a href="#great-fire" class="pill-link">1666 · The Great Fire</a>
+    <a href="#victorian" class="pill-link">1837 · Victorian Capital</a>
+    <a href="#modern" class="pill-link">1900s–2027 · Modern London</a>
+  </div>
+
+  <main class="timeline-wrap">
+    <article class="era-card" id="roman">
+      <div class="era-img"><span class="era-badge">43 AD – 410 AD</span></div>
+      <div class="era-body">
+        <span class="kicker">Chapter 01 · The Founding</span>
+        <h2>Roman Londinium</h2>
+        <p>Established by Roman merchants and engineers around 43 AD at the lowest bridging point of the River Thames, Londinium quickly grew into the bustling administrative capital of Roman Britannia.</p>
+        <div class="era-sites">Key Landmarks: London Wall (Tower Hill &amp; Barbican), Guildhall Roman Amphitheatre, Temple of Mithras</div>
+        <button type="button" class="btn-era" onclick="openEra('43 AD – 410 AD', 'Roman Londinium', 'Surrounded by a two-mile defensive stone wall built around 200 AD, Roman Londinium featured a grand basilica, public baths, and a thriving port along the Thames. Surviving sections of the Roman wall can still be visited today across the City of London.')">Explore Era Details →</button>
+      </div>
+    </article>
+
+    <article class="era-card flip" id="medieval">
+      <div class="era-img"><span class="era-badge">1066 – 1485</span></div>
+      <div class="era-body">
+        <span class="kicker">Chapter 02 · Fortresses &amp; Guilds</span>
+        <h2>Medieval London</h2>
+        <p>Following the Norman Conquest of 1066, William the Conqueror constructed the White Tower to anchor royal authority while Westminster Abbey rose as the coronation church of English monarchs.</p>
+        <div class="era-sites">Key Landmarks: Tower of London, Westminster Abbey, Old London Bridge, Guildhall</div>
+        <button type="button" class="btn-era" onclick="openEra('1066 – 1485', 'Medieval London', 'Medieval London flourished around trade guilds (Livery Companies), bustling river wharves, and the stone Old London Bridge—lined with shops and houses for over 600 years.')">Explore Era Details →</button>
+      </div>
+    </article>
+
+    <article class="era-card" id="tudor">
+      <div class="era-img"><span class="era-badge">1485 – 1665</span></div>
+      <div class="era-body">
+        <span class="kicker">Chapter 03 · Exploration &amp; Theatre</span>
+        <h2>Tudor &amp; Stuart London</h2>
+        <p>Under the Tudor monarchs, London became a global centre of maritime exploration, royal palaces, and Renaissance drama—home to William Shakespeare's Globe Theatre on Bankside.</p>
+        <div class="era-sites">Key Landmarks: Hampton Court Palace, Shakespeare’s Globe (Southwark), St James’s Palace</div>

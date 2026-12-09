@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LONDON EARTH DAY | Celebrating the History of London</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Open Sans', sans-serif;
+      color: #1a1a1a;
+      background-color: #f4f4f4;
+      line-height: 1.6;
+    }
+    /* Navigation Bar */
+    header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 6%;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.75), transparent);
+    }
+    .logo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: #fff;
+      text-decoration: none;
+    }
+    .logo-circle {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 2rem;
+      line-height: 1;
+      letter-spacing: 1px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .logo-e {
+      height: 0.78em;
+      width: auto;
+      margin: 0 3px;
+      border-radius: 3px;
+    }
+    .logo-sub {
+      font-size: 0.55rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-top: 4px;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    nav ul li {
+      position: relative;
+    }
+    nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      transition: color 0.2s, background-color 0.2s;
+      cursor: pointer;
+    }
+    nav ul li a:hover {
+      color: #f47721;
+    }
+    /* Dropdown Menu */
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      right: 0;
+      margin-top: 14px;
+      background-color: #ffffff;
+      border-top: 4px solid #f47721;
+      min-width: 240px;
+      list-style: none;
+      padding: 12px 0;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      z-index: 200;
+    }
+    .dropdown.active .dropdown-menu {
+      display: block;
+    }
+    .dropdown-menu li a {
+      display: block;
+      padding: 12px 24px;
+      color: #141b4d !important;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 800;
+      text-transform: none;
+      letter-spacing: 0.2px;
+    }
+    .dropdown-menu li a:hover {
+      color: #f47721 !important;
+      background-color: #f8f8f8;
+    }
+    .arrow {
+      display: inline-block;
+      margin-left: 4px;
+      transition: transform 0.2s ease;
+    }
+    .dropdown.active .arrow {
+      transform: rotate(180deg);
+    }
+    /* Buttons */
+    .btn-join {
+      border: 2px solid #f47721;
+      color: #fff !important;
+      padding: 8px 18px;
+      border-radius: 2px;
+    }
+    .btn-join:hover {
+      background-color: #f47721;
+    }
+    .btn-give {
+      background-color: #f47721;
+      color: #fff !important;
+      padding: 10px 20px;
+      border-radius: 2px;
+    }
+    .btn-give:hover {
+      background-color: #d96212;
+    }
+    /* Hero Section */
+    .hero {
+      position: relative;
+      min-height: 85vh;
+      background: linear-gradient(rgba(15, 18, 25, 0.45), rgba(15, 18, 25, 0.7)),
+        url('Londonbridge.jpg') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      padding: 120px 10% 100px;
+      color: #fff;
+    }
+    .hero-content {
+      max-width: 680px;
+    }
+    .hero h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+      line-height: 1.08;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      letter-spacing: -0.5px;
+    }
+    .hero p {
+      font-size: 1.05rem;
+      color: #eaeaea;
+      max-width: 540px;
+      margin-bottom: 32px;
+    }
+    .link-orange {
+      color: #f47721;
+      text-decoration: none;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .link-orange:hover {
+      text-decoration: underline;
+    }
+    /* Overlapping Feature Card */
+    .feature-card-wrapper {
+      display: flex;
+      justify-content: flex-end;
+      padding: 0 10%;
+      margin-top: -160px;
+      position: relative;
+      z-index: 10;
+    }
+    .feature-card {
+      background: #fff;
+      display: flex;
+      max-width: 620px;
+      width: 100%;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    }
+    .feature-card-img {
+      width: 45%;
+      min-height: 290px;
+      background: url('bigben.jpg') center/cover no-repeat;
+    }
+    .feature-card-body {
+      width: 55%;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .tag-orange {
+      color: #f47721;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .feature-card-body h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #141b4d;
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+    .feature-card-body p {
+      font-size: 0.88rem;
+      color: #555;
+      margin-bottom: 22px;
+    }
+    .btn-block-orange {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background-color: #f47721;
+      color: #fff;
+      text-decoration: none;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      padding: 13px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      transition: background-color 0.2s;
+    }
+    .btn-block-orange:hover {
+      background-color: #d96212;
+    }
+    .card-sublink {
+      font-size: 0.72rem;
+    }
+    /* London History Grid */
+    .campaigns {
+      padding: 80px 10%;
+    }
+    .section-header {
+      margin-bottom: 40px;
+    }
+    .section-header h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: #141b4d;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px;
+    }
+    .grid-item {
+      background: #fff;
+      padding: 28px;
+      border-top: 4px solid #f47721;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+    .grid-item h4 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: #141b4d;
+      margin-bottom: 10px;
+    }
+    .grid-item p {
+      font-size: 0.9rem;
+      color: #444;
+      margin-bottom: 18px;
+    }
+    /* Footer */
+    footer {
+      background-color: #111;
+      color: #aaa;
+      padding: 50px 10%;
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    @media (max-width: 900px) {
+      nav ul {
+        display: none;
+      }
+      .feature-card-wrapper {
+        margin-top: 40px;
+        justify-content: center;
+      }
+      .feature-card {
+        flex-direction: column;
+      }
+      .feature-card-img,
+      .feature-card-body {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <header>
+    <a href="index.html" class="logo">
+      <span class="logo-circle">
+        L<img src="logo.png" alt="e" class="logo-e" />D
+      </span>
+      <span class="logo-sub">LONDON EARTH DAY</span>
+    </a>
+    <nav>
+  <ul>
+    <li><a href="index.html">London 2027 ▾</a></li>
+    <li><a href="heritage-hub.html">Heritage Hub ▾</a></li>
+    <li><a href="historical-eras.html">Historical Eras ▾</a></li>
+    <li><a href="newsandstories.html">News &amp; Stories ▾</a></li>
+    <li><a href="about-us.html">About Us ▾</a></li>
+    <li><a href="store.html">Store</a></li>
+    <li><a href="support.html" class="btn-support">Support</a></li>
+    <li><a href="join-us.html" class="btn-join">Join Us</a></li>
+    <li><a href="donations.html" class="btn-give">Give</a></li>
+  </ul>
+</nav>
+
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Celebrating Two Thousand Years of London History</h1>
+      <p>
+        London earth day is a branch of earth day newly released in 2027, we are the same company as EARTHDAY.ORG and have created a London earth day to celebrate the history of London
+      </p>
+      <a href="#programs" class="link-orange">Explore London's Heritage →</a>
+    </div>
+  </section>
+
+  <!-- Overlapping Heritage Feature Card -->
+  <div class="feature-card-wrapper">
+    <div class="feature-card">
+      <div class="feature-card-img" aria-label="Historic London Architecture"></div>
+      <div class="feature-card-body">
+        <span class="tag-orange">London Landmarks Project</span>
+        <h2>Discover the historic monuments our capital was built on.</h2>
+        <p>
+          From the ancient Roman walls of Londinium to the Tower of London and Westminster, we preserve and share the stories that shaped our city.
+        </p>
+        <a href="#" class="btn-block-orange">Explore Historic Sites</a>
+        <a href="#" class="link-orange card-sublink">See Which Boroughs We Feature →</a>
+      </div>
+    </div>
+<li><a href="support.html" class="btn-support">Support</a></li>
